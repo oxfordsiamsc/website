@@ -4,3 +4,10 @@ RedirectMatch 404 ~$
 # The old duplicate copy in siamsc/ was archived on 2026-12-03; send old links to the live pages.
 RedirectMatch 301 ^/(siamsc|siamstudentchapter)/siamsc/?$ /$1/
 RedirectMatch 301 ^/(siamsc|siamstudentchapter)/siamsc/(.+)$ /$1/$2
+# Make browsers check for a newer version of pages, styles and scripts on every visit
+# (cheap: unchanged files come back as 304 thanks to the ETag), so updates show at once.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|css|js|json)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
