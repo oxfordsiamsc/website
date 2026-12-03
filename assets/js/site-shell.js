@@ -51,9 +51,49 @@
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
     targets.forEach(function (target) { observer.observe(target); });
   }
+  // Seasonal theme: on automatically from 1 December to 6 January.
+  // Force it with ?theme=christmas, switch it off with ?theme=none.
+  function christmasSeason() {
+    var forced = (window.location.search.match(/[?&]theme=([a-z]+)/) || [])[1];
+    if (forced) return forced === 'christmas';
+    var now = new Date();
+    return now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 6);
+  }
+  var christmas = christmasSeason();
+  if (christmas) document.documentElement.classList.add('theme-christmas');
+  function setupChristmas() {
+    if (!christmas) return;
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', '#7a1212');
+    var header = document.querySelector('.site-header');
+    if (header) {
+      var lights = document.createElement('div');
+      lights.className = 'xmas-lights';
+      lights.setAttribute('aria-hidden', 'true');
+      for (var i = 0; i < 48; i++) lights.appendChild(document.createElement('span'));
+      header.appendChild(lights);
+    }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var snow = document.createElement('div');
+    snow.className = 'xmas-snow';
+    snow.setAttribute('aria-hidden', 'true');
+    var flakes = ['❄', '❅', '•', '❆'];
+    for (var j = 0; j < 36; j++) {
+      var f = document.createElement('span');
+      f.textContent = flakes[j % flakes.length];
+      f.style.left = (Math.random() * 100) + 'vw';
+      f.style.fontSize = (0.6 + Math.random() * 0.9) + 'rem';
+      f.style.opacity = String(0.35 + Math.random() * 0.5);
+      f.style.animationDuration = (9 + Math.random() * 12) + 's, ' + (3 + Math.random() * 3) + 's';
+      f.style.animationDelay = (-Math.random() * 20) + 's, ' + (-Math.random() * 5) + 's';
+      snow.appendChild(f);
+    }
+    document.body.appendChild(snow);
+  }
   document.addEventListener('DOMContentLoaded', function () {
     renderHeader();
     renderFooter();
     setupScrollReveals();
+    setupChristmas();
   });
 }());

@@ -1580,3 +1580,89 @@ a { transition: color 160ms ease, text-decoration-color 160ms ease; }
 }
 .archive-row { padding-top: 1rem; padding-bottom: 1rem; }
 .archive-row .event-date span { font-size: 1.7rem; }
+
+/* ------------------------------------------------------------------
+ * Christmas theme (html.theme-christmas, set by site-shell.js from
+ * 1 December to 6 January). Delete this block to remove it for good.
+ * ------------------------------------------------------------------ */
+html.theme-christmas {
+  --oxford-navy: #7a1212;
+  --oxford-blue: #a51d1d;
+  --oxford-gold: #d4a72c;
+  --minima-brand-color: #b3261e;
+  --minima-brand-color-dark: #5c0e0e;
+  --minima-site-title-color: #5c0e0e;
+  --minima-text-color: #3d1414;
+  --minima-link-base-color: #b3261e;
+  --minima-link-visited-color: #8a1c1c;
+  --minima-link-hover-color: #5c0e0e;
+}
+.theme-christmas .site-header { background-color: rgba(122, 18, 18, 0.97); box-shadow: 0 8px 24px rgba(92, 14, 14, 0.18); }
+.theme-christmas .hero-math-curve .curve-primary { stroke: rgba(31, 107, 58, 0.45); stroke-width: 2.2; }
+.theme-christmas .hero-math-curve .curve-secondary { stroke: rgba(212, 167, 44, 0.5); }
+.theme-christmas .hero-math-curve .curve-nodes circle { r: 7px; }
+.theme-christmas .hero-math-curve .curve-nodes circle:nth-child(1) { fill: #c62828; }
+.theme-christmas .hero-math-curve .curve-nodes circle:nth-child(2) { fill: #d4a72c; }
+.theme-christmas .hero-math-curve .curve-nodes circle:nth-child(3) { fill: #1f6b3a; }
+.theme-christmas .event-row,
+.theme-christmas .committee .committee-member:hover { box-shadow: 0 10px 30px rgba(92, 14, 14, 0.08); }
+
+.xmas-lights {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -9px;
+  height: 14px;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 6px;
+  line-height: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.xmas-lights::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 2px;
+  border-top: 1px solid rgba(30, 60, 30, 0.55);
+}
+.xmas-lights span {
+  position: relative;
+  width: 6px;
+  height: 10px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: #e53935;
+  box-shadow: 0 0 6px 1px currentColor;
+  color: #e53935;
+  animation: xmas-twinkle 2.4s ease-in-out infinite;
+}
+.xmas-lights span:nth-child(4n+2) { background: #ffd54f; color: #ffd54f; animation-delay: 0.6s; }
+.xmas-lights span:nth-child(4n+3) { background: #43a047; color: #43a047; animation-delay: 1.2s; }
+.xmas-lights span:nth-child(4n+4) { background: #4fc3f7; color: #4fc3f7; animation-delay: 1.8s; }
+.xmas-lights span:nth-child(n+25) { display: none; }
+@media (min-width: 800px) { .xmas-lights span:nth-child(n+25) { display: block; } }
+@keyframes xmas-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; box-shadow: none; } }
+
+.xmas-snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 20;
+}
+.xmas-snow span {
+  position: absolute;
+  top: -2rem;
+  color: #b7c6d8;
+  text-shadow: 0 0 3px rgba(255, 255, 255, 0.9);
+  animation-name: xmas-fall, xmas-sway;
+  animation-timing-function: linear, ease-in-out;
+  animation-iteration-count: infinite, infinite;
+  animation-direction: normal, alternate;
+}
+@keyframes xmas-fall { to { transform: translateY(105vh); } }
+@keyframes xmas-sway { from { margin-left: -12px; } to { margin-left: 12px; } }
+@media (prefers-reduced-motion: reduce) {
+  .xmas-lights span { animation: none; }
+}
