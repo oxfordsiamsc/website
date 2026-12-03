@@ -187,12 +187,9 @@ To refresh immediately, go to `jams-seminars` → *Actions* → **Update seminar
 ### 5.5 Add slides for a talk
 
 If the speaker sent a file (PDF, PPTX…), name it `surname_jams_YYYY-MM-DD.ext` and put the
-same file in all three places:
+same file in both places:
 
 - `website`: `assets/slides/` (then deploy, [§3](#3-publishing-changes));
-- on the server, the old `siamsc/` copy (outside git, [§10](#10-what-else-is-on-the-server)):
-  after deploying, run
-  `cp /mi/share/htdocs/people/siamsc/assets/slides/<file> /mi/share/htdocs/people/siamsc/siamsc/assets/slides/`;
 - `jams-seminars`: `slides/` (backup copy, served at
   `https://oxfordsiamsc.github.io/jams-seminars/slides/...`).
 
@@ -360,12 +357,16 @@ Almost always a JSON typo. Open the failed run to see the line, fix it and commi
 
 `/mi/share/htdocs/people/siamsc` also contains, outside git:
 
-- `siamsc/`: an old duplicate copy of the whole site, reachable at `.../siamsc/siamsc/`.
-  Nothing links to it.
 - `*.html~`, `.Rhistory`: editor and R leftovers (hidden from the web by `.htaccess`).
 - `.git-old-zoegdr/`: the previous git history, from `zoegdr/Oxford_SIAM_Website` (hidden).
 
-They are kept only for safety and can be deleted once nobody needs them. The template
+The old duplicate copy of the whole site that lived in `siamsc/` was archived on
+2026-12-03 to `~hrobat/siamsc_backup/old-siamsc-copy-2026-12-03.tgz` on gate and removed;
+`.htaccess` redirects old `.../siamsc/siamsc/...` links to the live pages. The address
+`people.maths.ox.ac.uk/siamstudentchapter/` is not a copy: it is a 2009 symlink to this
+same directory, so it always shows the live site.
+
+The leftovers above are kept only for safety and can be deleted once nobody needs them. The template
 files `example_posts/`, `script/`, `minima.gemspec`, `History.markdown`, `feed.xml` and
 `CODE_OF_CONDUCT.md` come from the original Jekyll theme and are unused by the current site.
 

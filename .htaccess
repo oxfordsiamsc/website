@@ -1,3 +1,6 @@
 # Never serve version-control data, hidden files or editor backups.
 RedirectMatch 404 /\.(git|svn|hg|Rhistory|htaccess)
 RedirectMatch 404 ~$
+# The old duplicate copy in siamsc/ was archived on 2026-12-03; send old links to the live pages.
+RedirectMatch 301 ^/(siamsc|siamstudentchapter)/siamsc/?$ /$1/
+RedirectMatch 301 ^/(siamsc|siamstudentchapter)/siamsc/(.+)$ /$1/$2
